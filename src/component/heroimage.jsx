@@ -2,7 +2,7 @@ export default function HeroImage({ hero, difficulty }) {
     return(
         <div>
             {hero ? (
-                <img src={hero.image} alt={hero.name} 
+                <img src={hero.image} alt="Image du héros" 
                 className={difficulty == "normal" ? "blur-xl" : difficulty == "hard" ? "brightness-0" : ""}/>
             ) : (
                 <a>https://stats.uptimerobot.com/E0k0yU1pJQ</a>

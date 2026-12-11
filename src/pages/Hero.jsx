@@ -17,15 +17,18 @@ export default function Hero() {
     }, []);
 
     const handleGuess = (guess) => {
-        if (guess.toLowerCase() === currentHero.name.toLowerCase()) {
+        
+        if (guess.toLowerCase().normalize("NFD").replace(/[^\p{L}\p{N}\s]/gu, '') === currentHero.name.toLowerCase().normalize("NFD").replace(/[^\p{L}\p{N}\s]/gu, '')) {
             setCurrentStreak(currentStreak + 1);
             HeroRandom(setCurrentHero);
+
         } else {
             alert(`Wrong! The correct answer was ${currentHero.name}`);
             if (currentStreak > bestStreak) {
                 setBestStreak(currentStreak);
             }
             setCurrentStreak(0);
+            HeroRandom(setCurrentHero);
         }
     };
 
